@@ -6,11 +6,11 @@
   "main": "server.js",
   "type": "commonjs",
   "scripts": {
-    "start": "node server.js",
+    "start": "NODE_ENV=production node server.js",
     "dev": "NODE_ENV=development PORT=3000 node server.js",
     "dev:watch": "NODE_ENV=development nodemon server.js",
     "build": "node --check server.js && vite build",
-    "preview": "node server.js",
+    "preview": "NODE_ENV=production node server.js",
     "clean": "rm -rf dist",
     "lint": "node -e \"const cp=require('child_process');['server.js','config/db.js','models/Student.js','controllers/studentController.js','routes/studentRoutes.js','middleware/errorMiddleware.js','middleware/notFoundMiddleware.js','middleware/validateMiddleware.js'].forEach(f=>{cp.execFileSync(process.execPath,['--check',f],{stdio:'inherit'})})\" && tsc --noEmit"
   },

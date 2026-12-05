@@ -44,6 +44,12 @@ function buildAllowedOrigins() {
     origins.add(process.env.APP_URL.trim().replace(/\/$/, ''));
   }
 
+  if (process.env.RENDER_EXTERNAL_URL) {
+    origins.add(process.env.RENDER_EXTERNAL_URL.trim().replace(/\/$/, ''));
+  }
+
+  origins.add('https://mitaoe-student-registry.onrender.com');
+
   if (process.env.NODE_ENV !== 'production') {
     origins.add('http://localhost:3000');
     origins.add('http://localhost:5000');
@@ -143,8 +149,8 @@ async function attachFrontend(expressApp) {
   const serveFrontend = process.env.SERVE_FRONTEND !== 'false';
   const distDir = path.resolve(__dirname, 'dist');
   const distIndex = path.join(distDir, 'index.html');
-  const isDevMode =
-    process.env.NODE_ENV !== 'production' && process.env.NODE_ENV !== 'test';
+  // Never expose Vite dev server unless explicitly running in development mode
+  const isDevMode = process.env.NODE_ENV === 'development';
 
   if (serveFrontend && isDevMode) {
     const { createServer: createViteServer } = await import('vite');

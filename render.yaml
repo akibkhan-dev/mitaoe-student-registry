@@ -1,16 +1,14 @@
 services:
   - type: web
-    name: student-management-api
+    name: mitaoe-student-registry
     env: node
     plan: free
-    buildCommand: npm install
+    buildCommand: npm install && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
-      - key: SERVE_FRONTEND
-        value: "false"
       - key: MONGODB_URI
         sync: false
       - key: CLIENT_URL

@@ -34,6 +34,8 @@ export default defineConfig(() => {
       },
     },
     server: {
+      // Development-only allowedHosts entry; production is served statically by Express from dist/.
+      allowedHosts: ['mitaoe-student-registry.onrender.com'],
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
