@@ -1,0 +1,6 @@
+{
+  "name": "Student Management REST API",
+  "description": "RESTful Web Service for Student Management built with Node.js, Express.js, MongoDB, and Mongoose (FSD Assignment 6).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
